@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Identidade visual da Fintra: cores e fontes usadas em todo o projeto */
+@theme {
+  --color-floresta: #14392f;
+  --color-floresta-claro: #1f4a3e;
+  --color-verde: #1f6f5c;
+  --color-verde-claro: #e6efeb;
+  --color-ouro: #c9a24b;
+  --color-ouro-claro: #e3cfa3;
+  --color-terracota: #b5523b;
+  --color-terracota-claro: #f6e7e2;
+  --color-salvia: #8a9a90;
+  --color-salvia-claro: #b3c1b9;
+  --color-nevoa: #eef1ee;
+  --color-tinta: #1b1f1d;
+  --color-cinza: #6b7470;
+  --color-linha: #e3e7e3;
+
+  --font-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-texto: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@layer components {
+  /* Padrão dos campos do formulário */
+  .campo {
+    @apply w-full rounded-xl border border-linha bg-white px-4 py-3 text-sm text-tinta placeholder:text-tinta/60 focus:border-verde focus:ring-4 focus:ring-verde/15 focus:outline-none;
+  }
+
+  .rotulo-campo {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-wide text-tinta/80;
+  }
+
+  /* Força da senha, feita só com CSS:
+     vazia = barras cinza | fraca = 1 barra vermelha | forte = 4 barras verdes */
+  .forca .barra {
+    background-color: var(--color-linha);
+  }
+
+  .dica .msg-fraca,
+  .dica .msg-forte {
+    display: none;
+  }
+
+  .senha:not(:placeholder-shown):invalid ~ .forca .barra:first-child {
+    background-color: var(--color-terracota);
+  }
+
+  .senha:valid ~ .forca .barra {
+    background-color: var(--color-verde);
+  }
+
+  .senha:not(:placeholder-shown):invalid ~ .dica .msg-vazia,
+  .senha:valid ~ .dica .msg-vazia {
+    display: none;
+  }
+
+  .senha:not(:placeholder-shown):invalid ~ .dica .msg-fraca,
+  .senha:valid ~ .dica .msg-forte {
+    display: inline;
+  }
+
+  /* Seta personalizada do campo de seleção */
+  .seta {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7470' stroke-width='1.75'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.1rem;
+  }
+
+}
